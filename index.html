@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翻译概论 · Introduction à la traductologie</title>
+<meta name="description" content="研究型硕士研究生课程。围绕汉法译例，研读翻译学文献，辨析概念，设计研究。">
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="course.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.5 5.5"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M19 13v7.5H3.5v-17H13M9 15l1-4L19 2l3 3-9 9-4 1ZM17 4l3 3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3.5 3.5h6.3v6.3H3.5zm10.7 0h6.3v6.3h-6.3zM3.5 14.2h6.3v6.3H3.5zm10.7 0h6.3v6.3h-6.3z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6M9 16h6"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</defs>
+</svg>
+<header id="top">
+  <div class="wrap mast">
+    <a class="brand" href="#home" aria-label="翻译概论首页"><img src="assets/mark.svg" alt="" width="46" height="40"><span lang="fr">Traductologie</span></a>
+    <nav aria-label="主导航">
+      <a href="#home" aria-current="page">课程首页</a>
+      <a href="#seminars">研讨专题</a>
+      <a href="#terms">概念索引</a>
+      <a href="#readings">文献导读</a>
+    </nav>
+    <div class="quick">
+      <button class="iconbtn" id="searchButton" aria-label="搜索课程" title="搜索课程  /"><svg class="ico"><use href="#i-search"/></svg></button>
+      <a class="notelink" href="#notes"><svg class="ico"><use href="#i-note"/></svg>我的笔记</a>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div id="landing">
+  <section class="hero">
+    <div class="wrap split">
+      <div class="intro">
+        <div class="eyebrow">研究型硕士研究生课程</div>
+        <h1>翻译概论</h1>
+        <p class="subtitle" lang="fr">Introduction à la traductologie</p>
+        <p class="lead">从汉法译例出发，考察译者的选择与译本的流传，<br class="wide">学习如何把翻译现象转化为研究问题。</p>
+        <div class="actions">
+          <a href="#seminar/1" class="primary">进入第一讲<svg class="ico"><use href="#i-arrow"/></svg></a>
+          <button class="secondary" id="aboutButton"><svg class="ico"><use href="#i-file"/></svg>课程简介</button>
+        </div>
+      </div>
+      <div class="art"><img src="assets/cover.webp" width="1460" height="973" fetchpriority="high" alt="展开的书页上，石桥连接巴黎街景与中国山水"></div>
+    </div>
+  </section>
+  <section class="wrap subjects" id="seminars" aria-labelledby="topicsLabel">
+    <div class="section-head">
+      <h2 id="topicsLabel">研讨专题 <em lang="fr">Séminaires</em></h2>
+      <div class="view-buttons" role="group" aria-label="切换专题排版">
+        <button data-view="grid" title="卡片视图" aria-label="卡片视图" aria-pressed="true"><svg class="ico"><use href="#i-grid"/></svg></button>
+        <button data-view="list" title="列表视图" aria-label="列表视图" aria-pressed="false"><svg class="ico"><use href="#i-list"/></svg></button>
+      </div>
+    </div>
+    <div id="cards" class="cards"></div>
+    <noscript>请开启浏览器的 JavaScript 以阅读专题、检索文献和记录笔记。</noscript>
+  </section>
+</div>
+<div class="wrap inner" hidden id="page"></div>
+</main>
+<footer><div class="wrap foot"><span>翻译概论 <i lang="fr">Introduction à la traductologie</i></span><a href="#home">返回首页 ↑</a></div></footer>
+<dialog id="about" aria-labelledby="aboutHeading">
+  <div class="dialog-top"><h2 id="aboutHeading">课程简介 <em lang="fr">Présentation</em></h2><button class="iconbtn" data-close aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <div class="dialog-body prose">
+    <p>两位译者把同一句法语分别译成“他终于答应了”和“他最后还是答应了”。我们能从中读出什么？若要解释译者为什么这样写，又该去哪里找证据？</p>
+    <p>《翻译概论》面向研究型硕士研究生。课程以汉法笔译和口译为主要观察材料，结合翻译学文献，讨论翻译的过程、成果及其在社会文化中的作用。</p>
+    <h3>如何参与研讨</h3>
+    <p>课前，带着一个具体问题读文献，记下作者的论据和页码。课上，先说明自己观察到什么，再与同伴比较不同解释。课后，在笔记里写下哪些材料能帮助你在几种解释之间作出判断。</p>
+    <p class="small">专题中的短句、情境和小型材料均为教学示例。文献页提供作者、出处和原文或书目链接。</p>
+    <a href="#seminar/1" class="primary" data-close>进入第一讲 <svg class="ico"><use href="#i-arrow"/></svg></a>
+  </div>
+</dialog>
+<dialog id="searchBox" aria-labelledby="searchHeading">
+  <div class="dialog-top"><h2 id="searchHeading">搜索课程 <em lang="fr">Recherche</em></h2><button class="iconbtn" data-close aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <div class="dialog-body">
+    <input type="search" id="query" placeholder="搜索专题、概念、作者或文献名" aria-label="关键词" autocomplete="off" autofocus>
+    <div id="hits" aria-live="polite"></div>
+  </div>
+</dialog>
+</body>
+</html>
