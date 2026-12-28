@@ -9,6 +9,7 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script src="course.js" defer></script>
+<script src="./dictionnaire/index-data.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -36,6 +37,7 @@
       <a href="#home" aria-current="page">课程首页</a>
       <a href="#seminars">研讨专题</a>
       <a href="#terms">概念索引</a>
+      <a href="./dictionnaire/">翻译词典</a>
       <a href="#readings">文献导读</a>
     </nav>
     <div class="quick">
@@ -89,7 +91,7 @@
 <dialog id="searchBox" aria-labelledby="searchHeading">
   <div class="dialog-top"><h2 id="searchHeading">搜索课程 <em lang="fr">Recherche</em></h2><button class="iconbtn" data-close aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
   <div class="dialog-body">
-    <input type="search" id="query" placeholder="搜索专题、概念、作者或文献名" aria-label="关键词" autocomplete="off" autofocus>
+    <input type="search" id="query" placeholder="搜索专题、概念、词条、作者或文献名" aria-label="关键词" autocomplete="off" autofocus>
     <div id="hits" aria-live="polite"></div>
   </div>
 </dialog>

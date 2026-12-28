@@ -6,7 +6,13 @@ const icon=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const number=id=>String(id).padStart(2,'0');
 const getLesson=id=>seminars.find(s=>s.id===Number(id));
 const topicName=s=>`${number(s.id)}　${s.title}`;
-const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'’\s.,:·\-]/g,'');
+const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[’'\s.,:·\-‐‑]/g,'');
+const dictionary=typeof DELISLE!=='undefined'&&Array.isArray(DELISLE)?DELISLE.map(([fr,zh,start,end],i)=>({
+  fr,zh,id:i+1,pages:start===end||!end?String(start):start+'–'+end,frKey:fold(fr),zhKey:fold(zh)
+})):[];
+const dictionaryCitation=`<a class="dict-citation" href="./dictionnaire/">
+  <span lang="fr">Jean Delisle, <i>Notions d’histoire de la traduction</i>. Presses de l’Université Laval, 2021.</span>
+  <span class="inline">查阅翻译词典 ${icon('arrow')}</span></a>`;
 const panelTitle=(cn,fr,summary)=>`<div class="page-title"><h1>${cn}</h1><em lang="fr">${fr}</em></div><p class="summary">${summary}</p>`;
 const linked=(collection,k)=>seminars.filter(s=>s[collection].includes(k));
 const topicLinks=(kind,k)=>linked(kind,k).map(s=>`<a class="inline" href="#seminar/${s.id}">${topicName(s)} ${icon('link')}</a>`).join(' ');
@@ -48,8 +54,10 @@ function resource(key,brief=false){
 }
 function term(key){
   const [cn,fr,explain]=glossary[key];
+  const frKey=fold(fr),match=dictionary.find(item=>item.frKey===frKey);
+  const lookup=match?`<a class="inline" href="./dictionnaire/?terme=${encodeURIComponent(match.fr)}">翻译词典 · Delisle, p. ${match.pages} ${icon('link')}</a>`:'';
   return `<details class="entry" id="term-${key}"><summary><strong>${cn}</strong> <i lang="fr">${fr}</i>${icon('plus')}</summary>
-   <div class="definition"><p>${explain}</p>${topicLinks('terms',key)}</div></details>`;
+   <div class="definition"><p>${explain}</p>${topicLinks('terms',key)}${lookup}</div></details>`;
 }
 function lesson(s){
   const position=seminars.indexOf(s),prev=seminars[position-1],next=seminars[position+1];
@@ -81,7 +89,7 @@ function collection(kind,focus){
   const keys=Object.keys(obj);
   if(isTerm)keys.sort((a,b)=>obj[a][1].localeCompare(obj[b][1],'fr'));
   const type=isTerm?'terms':'refs';
-  page.innerHTML=`<section class="collection">${heading}
+  page.innerHTML=`<section class="collection">${heading}${dictionaryCitation}
     <div class="filters"><input type="search" id="filter" aria-label="筛选${isTerm?'概念':'文献'}" placeholder="${isTerm?'输入中文或法语概念':'按作者、篇名、年份或关键词检索'}"><select aria-label="按专题筛选" id="filterTopic"><option value="">全部专题</option>${seminars.map(s=>`<option value="${s.id}">${topicName(s)}</option>`).join('')}</select></div>
     <div class="count" aria-live="polite"></div>
     <div id="results"></div></section>`;
@@ -162,9 +170,29 @@ const index=[
   ...Object.entries(readings).map(([k,v])=>['文献',v[0]+' · '+v[1],v[2],'readings/'+k,v.join(' ')])
 ];
 function find(){
-  const q=fold($('#query').value);
+  const raw=$('#query').value.trim(),q=fold(raw);
   const rec=index.filter(row=>!q?row[0]==='专题':fold(row[4]).includes(q));
-  $('#hits').innerHTML=rec.length?rec.map(([type,t,d,url])=>`<a href="#${url}"><small>${type}</small><div><b>${t}</b><span>${d}</span></div>${icon('next')}</a>`).join(''):'<p class="empty">没有匹配的内容。试试“对等”、Gile 或 traduction。</p>';
+  const hits=$('#hits');
+  hits.innerHTML=rec.map(([type,t,d,url])=>`<a href="#${url}"><small>${type}</small><div><b>${t}</b><span>${d}</span></div>${icon('next')}</a>`).join('');
+  if(!q)return;
+  const rank=item=>item.frKey===q||item.zhKey===q?0:item.frKey.startsWith(q)||item.zhKey.startsWith(q)?1:2;
+  const matches=dictionary.filter(item=>item.frKey.includes(q)||item.zhKey.includes(q)).sort((a,b)=>rank(a)-rank(b));
+  for(const entry of matches.slice(0,10)){
+    const a=document.createElement('a');
+    a.href='./dictionnaire/?terme='+encodeURIComponent(entry.fr);
+    a.innerHTML=`<small>词典</small><div><b lang="fr"></b><span></span></div>${icon('next')}`;
+    a.querySelector('b').textContent=entry.fr;
+    a.querySelector('span').textContent=entry.zh+' · Delisle, p. '+entry.pages;
+    if(rank(entry)===0)hits.prepend(a);else hits.append(a);
+  }
+  if(matches.length){
+    const all=document.createElement('a');
+    all.href='./dictionnaire/?'+new URLSearchParams({q:raw});
+    all.innerHTML=`<small>词典</small><b>在翻译词典中查看全部匹配词条</b>${icon('arrow')}`;
+    hits.append(all);
+  }else if(!rec.length){
+    hits.innerHTML='<p class="empty">没有匹配的内容。试试“对等”、Gile 或 traduction。</p>';
+  }
 }
 function openSearch(){
   $('#query').value='';find();search.showModal();$('#query').focus();

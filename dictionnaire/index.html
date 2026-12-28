@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fbf9f3">
+<title>翻译史词典 · 翻译概论</title>
+<meta name="description" content="Jean Delisle 翻译史词典的法汉课程索引、主题研读与原书页码。">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body id="top">
+<header><div class="wrap mast">
+<a class="brand" href="../#home" aria-label="返回翻译概论课程首页"><img src="../assets/mark.svg" alt="" width="44" height="40"><span lang="fr">Traductologie</span></a>
+<nav aria-label="课程导航">
+<a href="../#home">课程首页</a><a href="../#seminars">研讨专题</a><a href="../#terms">概念索引</a><a href="./" aria-current="page" id="dictHome">翻译词典</a><a href="../#readings">文献导读</a>
+</nav>
+<a class="notelink" href="../#notes"><svg class="ico" viewBox="0 0 24 24"><path d="M19 13v7.5H3.5v-17H13M9 15l1-4L19 2l3 3-9 9-4 1ZM17 4l3 3"/></svg>我的笔记</a>
+</div></header>
+<main class="wrap">
+ <div class="lookup">
+  <div class="headbook"><img src="../assets/4.webp" width="112" height="92" alt="">
+   <div><h1>翻译史词典</h1><i lang="fr">Notions d’histoire de la traduction</i></div></div>
+  <form role="search" id="searchForm">
+   <div class="modes" role="group" aria-label="检索方式">
+    <button type="button" data-mode="term" aria-pressed="true">查术语</button>
+    <button type="button" data-mode="source" aria-pressed="false">查文献</button>
+    <button id="instructions" type="button">检索说明</button>
+   </div>
+   <div class="searchbox"><svg viewBox="0 0 24 24" class="ico"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" aria-label="输入检索词" placeholder="输入法语术语或中文概念" id="query" autocomplete="off" spellcheck="false" maxlength="150">
+    <button type="submit" class="primary">检索</button>
+   </div>
+   <div id="examples"></div>
+  </form>
+  <section id="matches" aria-label="检索结果" hidden></section>
+  <div id="origin"><span>词典来源</span>
+    <p lang="fr">Jean Delisle, avec la participation de Charles Le Blanc et d’Alain Otis<br><i>Notions d’histoire de la traduction</i>, Presses de l’Université Laval, 2021.</p>
+  </div>
+ </div>
+ <article id="entry" tabindex="-1" hidden></article>
+ <noscript>请在浏览器中启用 JavaScript 进行检索。</noscript>
+</main>
+<footer><div class="wrap foot"><span>翻译概论 <i lang="fr">Introduction à la traductologie</i></span><a href="../#home">返回课程首页 ↑</a></div></footer>
+<dialog id="help" aria-labelledby="helpTitle">
+ <div class="dialog-top"><h2 id="helpTitle">检索说明</h2><button class="iconbtn" aria-label="关闭" data-close>×</button></div>
+ <div class="dialog-body prose">
+  <h3>从术语查文献</h3><p>输入法语术语、中文概念或部分词语。输入 <i>equivalence</i> 也能找到 <i>équivalence</i>。选中一项可查看法文原文、中文对应概念、词典出处、关联词和引文书目。中文译名供课程检索参考。词条正文按原书转录，分段和部分标点、连字符、上标作了网页适配，仍可能存在转录误差。</p>
+  <h3>从文献查术语</h3><p>选择“查文献”，可输入作者、书名、篇名或年份，也可组合输入，如 <i>Berman 1995</i>。选择一项文献，查看词典哪些条目引用了它。</p>
+  <h3>如何核对出处</h3><p>作者在导言第 9 页统计了 855 个术语和 1,032 个概念。这里按正文第 17–469 页独立排印的词头建了 858 个检索入口，包括异名和参见条。计数差异的原因尚待核实。</p>
+  <p>文献索引依据第 471–507 页的 735 条书目整理。文内引注按作者和版本年份匹配，部分间接引文和简称可能漏配。参见条目会单独标出相关词条的来源。引用时请核对纸本页码和原文。</p>
+ </div>
+</dialog>
+<script src="index-data.js"></script>
+<script src="lectures.js"></script>
+<script src="sources.js"></script>
+<script src="locators.js"></script>
+<script src="reader.js"></script>
+</body></html>

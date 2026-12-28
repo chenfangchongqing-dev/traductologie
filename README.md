@@ -14,3 +14,13 @@
 ## 材料与笔记
 
 各专题的教学情境和短译例供研讨使用，不代表实证数据。各项文献均标出作者、出处与访问方式。网页插图为本课程使用人工智能生成。站点不收集学生笔记，笔记只保存在浏览器本地，可自行导出为 Markdown 文档。
+
+## 翻译史词典
+
+[术语及文献检索](https://chenfangchongqing-dev.github.io/traductologie/dictionnaire/)提供法汉查词及作者、题名、年份反查。以 `?terme=retraduction` 分享一个词条。检索为空时不返回列表。检索用的中文词目是课程暂译，导读由课程编写。
+
+词典依据 Jean Delisle 与 Charles Le Blanc、Alain Otis 合作的 *Notions d’histoire de la traduction*（Presses de l’Université Laval，2021）。印刷页 17–469 为词条，471–507 为书目。作者在第 9 页统计 855 个术语、1,032 个概念。此版按排印词头建立 858 个独立检索入口。
+
+`dictionnaire/index-data.js` 为词目、检索译名及页码索引。关联 ID 与稳定数组位置对应，从 1 计数。新增项在末尾追加，保留旧序。正文由后端按完整法语词头单条返回。前端只使用可公开的访问密钥，调用者不能直接读取数据表。请勿将正文数据、导入脚本或管理密钥提交到本仓库。
+
+`sources.js` 为书目和引注对应关系，`locators.js` 存有出处明确的引文定位，`lectures.js` 关联课程导读与专题。自动匹配可能遗漏省略引注及异体拼写。正式引用前应核对原版。

@@ -1,0 +1,113 @@
+/* Translation history search and single entry pages */
+body {min-height:100vh;display:flex;flex-direction:column}
+header,footer{flex:none}
+main.wrap{flex:1;max-width:1080px}
+.lookup{max-width:810px;margin:clamp(46px,9vh,105px) auto 46px}
+.headbook{display:flex;gap:29px;align-items:center;justify-content:center;margin-bottom:clamp(34px,5.5vh,60px)}
+.headbook img{height:auto;width:clamp(100px,10vw,140px);mix-blend-mode:multiply}
+.headbook h1{font-size:clamp(39px,3.7vw,54px);letter-spacing:.11em;line-height:1.33}
+.headbook i{display:block;font:italic clamp(22px,2vw,29px)/1.5 var(--latin);margin-top:5px}
+.modes,.searchbox,#examples,.eyeline,.option,.meta,.anchors,.loc,.reverse,.fineprint,.links{display:flex;align-items:center;gap:16px}
+.modes{gap:26px;margin-bottom:13px}
+.modes button{font-size:16px;padding:0 4px 6px;border-bottom:2px solid transparent;letter-spacing:.04em}
+.modes button[aria-pressed=true]{color:var(--verm);border-color:currentColor;font-weight:600}
+#instructions{margin-left:auto;color:var(--muted);font-size:14px}
+#instructions:hover,.modes button:hover,#examples button:hover,.minor:hover,.option:hover b,.option:hover small,.anchors a:hover,.reverse a:hover,.jump:hover,.fineprint a:hover,.loc a:hover{color:var(--verm)}
+.searchbox{border:1px solid #a8b0b5;background:var(--white);border-radius:8px;padding:6px 6px 6px 21px;box-shadow:0 6px 18px #2c383f07}
+.searchbox:focus-within{border-color:var(--ink);box-shadow:0 0 0 2px #19396211}
+.searchbox svg{color:var(--muted);font-size:20px}
+#query{flex:1;min-width:0;background:transparent;border:0;outline:none;padding:10px 0;font-size:18px}
+.searchbox .primary{padding:12px 33px;letter-spacing:.12em;flex:none}
+#examples{gap:12px 22px;flex-wrap:wrap;margin:16px 3px;color:var(--muted);font-size:14px}
+#examples button{font:italic 17px/1.6 var(--latin),var(--zh);border-bottom:1px solid #bac1c3;color:var(--ink)}
+#examples button[data-try="重译"]{font:15px/1.8 var(--ui)}
+#origin{text-align:center;margin:clamp(40px,8vh,100px) auto 15px;color:var(--muted)}
+#origin>span{display:flex;align-items:center;justify-content:center;gap:14px;font-size:13px;letter-spacing:.12em}
+#origin>span:before,#origin>span:after{content:"";height:1px;width:38px;background:var(--rule)}
+#origin p{margin-top:12px;font:17px/1.6 var(--latin)}
+#matches:not([hidden])+#origin{display:none}
+#matches{margin-top:24px}
+#matches .count{padding-left:4px}
+.option{padding:15px 10px;justify-content:space-between;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.option:hover,.option:focus-visible{background:#fffef9}
+.option b{font:600 22px/1.4 var(--latin);margin-right:18px}
+.option span,.option small{font-size:14px;color:var(--muted)}
+.option small{white-space:nowrap}
+.option .bibtext{display:block;font:18px/1.5 var(--latin);color:var(--ink)}
+.minor{font-size:14px;color:var(--muted);border:1px solid var(--rule);border-radius:5px;padding:7px 12px}
+#showMore{display:block;margin:20px auto}
+.reading .lookup{margin:23px auto 0;max-width:930px}
+.reading #examples,.reading .headbook{display:none}
+.reading .modes{margin-bottom:7px}
+.reading .modes button{padding-bottom:4px;font-size:14px}
+.reading .searchbox{padding:4px 4px 4px 17px;box-shadow:none}
+.reading #query{padding:6px 0;font-size:16px}
+.reading .searchbox .primary{padding:8px 27px;font-size:15px}
+.reading #matches{border-bottom:1px solid var(--rule);max-height:40vh;overflow:auto}
+#entry{max-width:930px;margin:32px auto 55px;overflow-wrap:anywhere}
+.eyeline,.reverse,.fineprint{justify-content:space-between}
+.kicker{font-size:14px;letter-spacing:.08em;color:var(--verm)}
+.eyeline .minor{padding:5px 10px}
+#entry h2{font:600 clamp(35px,3.65vw,52px)/1.27 var(--latin);letter-spacing:-.02em;margin:4px 0 8px;hyphens:auto}
+#entry h2 small{font:italic 22px/1.3 var(--latin);letter-spacing:0;color:var(--muted);white-space:nowrap}
+.zhline{font:700 clamp(21px,1.85vw,27px)/1.5 var(--zh);letter-spacing:.05em}
+.meta,.loc,.subnote,.fineprint{font:14px/1.8 var(--ui);color:#526375}
+.meta{margin:11px 0 20px;flex-wrap:wrap;gap:6px 14px}
+.meta span+span{border-left:1px solid #b0b6b6;padding-left:14px;line-height:1.15}
+.anchors{border-block:1px solid var(--rule);padding:12px 0;gap:30px;font-size:15px;flex-wrap:wrap}
+.block{padding:29px 0;border-bottom:1px solid var(--rule)}
+.block h3{font:700 23px/1.5 var(--zh);margin-bottom:16px;letter-spacing:.04em}
+.block h3 em,.block h3 small{color:var(--muted);font:italic 19px/1.4 var(--latin);margin-left:12px}
+.block h4{font:600 16px/1.6 var(--ui);margin:22px 0 12px}
+#french{font:20px/1.8 "Times New Roman",serif;color:#203449;hyphens:auto}
+#french p{margin:0 0 14px}
+#french p:last-child{margin-bottom:0}
+#french .fr-p{font-size:22px;color:#142d50;line-height:1.7}
+#french .fr-rem b:first-child{font:600 17px/1.4 var(--latin);color:var(--verm);margin-right:5px}
+#french .fr-ref{color:#415367;font-size:18px}
+#french .fr-ref a{text-decoration:underline;text-decoration-color:#aab4ba;text-underline-offset:4px}
+#french .fr-ref a:hover{color:var(--verm)}
+#french .fr-note{font-size:16px;color:var(--muted);padding-top:10px;border-top:1px dotted var(--rule)}
+#french .fr-verse,#french .fr-example{padding-left:22px;white-space:pre-line;border-left:2px solid var(--rule)}
+#french .fr-cap{font-size:16px;letter-spacing:.08em;font-weight:700}
+#french sup{font-size:65%;line-height:0}
+.pointed{background:#f7eac9;box-shadow:0 0 0 6px #f7eac9}
+.record,.think{background:#f1eee4;padding:16px 21px;border-left:3px solid var(--verm);margin:16px 0 18px}
+.record strong{font-size:14px;color:var(--verm);font-weight:500;letter-spacing:.08em}
+.record p,.refs li{font:19px/1.6 var(--latin);color:var(--shade)}
+.refs{padding-left:26px;margin:0}
+.refs li{padding:14px 0 16px 5px;border-bottom:1px dotted #c9cbc3}
+.refs li:last-child{border-bottom:0;padding-bottom:0}
+.refs li::marker{color:var(--verm)}
+.loc{margin-top:7px;gap:6px 18px;flex-wrap:wrap}
+.loc span:first-child{color:#853429}
+.loc a,.jump,.fineprint a{color:#235078}
+.loc a{margin-left:auto}
+.links{gap:10px 14px;flex-wrap:wrap}
+.mainterm{margin-bottom:12px}
+.word{display:inline-flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline;color:#1a4167}
+.word i{font-size:19px}
+.word span{color:var(--muted);font-size:14px}
+.word:hover i{color:var(--verm)}
+.links .word,.mainterm .word{padding:6px 12px;border:1px solid var(--rule);border-radius:5px;background:var(--white)}
+#study{font:17px/2 var(--ui)}
+#study .word{font-size:15px}
+.fineprint{margin-top:24px;align-items:baseline}
+.fineprint a{flex:none}
+#entry .booktitle{font:500 clamp(24px,2.1vw,32px)/1.45 var(--latin);margin-top:16px}
+.reverse{padding:11px 0;border-top:1px dotted var(--rule)}
+.reverse>span{font-size:14px;flex:none;color:var(--muted)}
+@media(max-width:760px){
+ .lookup{margin-top:42px}.headbook{gap:16px;margin-bottom:34px}.headbook img{width:21%;max-width:85px}.headbook h1{font-size:32px}.headbook i{font-size:19px;line-height:1.25}
+ .modes{gap:18px}.modes button{font-size:15px}.searchbox{padding:5px 5px 5px 12px;gap:9px}.searchbox svg{font-size:15px}
+ .searchbox .primary,.reading .searchbox .primary{padding:10px 15px;font-size:14px}.reading .searchbox{padding-left:10px}#query{font-size:16px}
+ #examples{gap:6px 12px}#examples button{font-size:15px}#examples span{display:none}#origin p{font-size:16px}
+ .option{padding:12px 2px;gap:7px}.option b{font-size:20px;display:block}.option .bibtext{font-size:17px}
+ #entry{margin:24px 0 36px}.meta{gap:5px 9px;font-size:13px}.meta span+span{padding-left:9px}.anchors{font-size:14px;gap:7px 18px}
+ #entry h2{font-size:34px}#entry h2 small{font-size:18px}
+ .block{padding:20px 0}.block h3{font-size:21px}.block h3 em{font-size:17px}#french{font-size:19px;line-height:1.65}#french .fr-p{font-size:20px}
+ .record,.think{padding:13px 15px}.record p,.refs li{font-size:18px}.refs{padding-left:20px}.loc{gap:4px 12px;font-size:13px}.loc a{margin-left:0}
+ .fineprint{font-size:13px}.reverse{gap:12px}
+}
+@media(max-width:440px){.headbook{flex-direction:column;text-align:center}.headbook i{font-size:20px}.headbook h1{letter-spacing:.075em}.headbook img{width:90px}}
+@media print{header,.lookup,.anchors,.fineprint,footer,.minor,.jump,.loc a{display:none!important}.refs li{break-inside:avoid}#french{font-size:13pt}#entry{margin:0}}
