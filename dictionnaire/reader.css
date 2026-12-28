@@ -111,3 +111,27 @@ main.wrap{flex:1;max-width:1080px}
 }
 @media(max-width:440px){.headbook{flex-direction:column;text-align:center}.headbook i{font-size:20px}.headbook h1{letter-spacing:.075em}.headbook img{width:90px}}
 @media print{header,.lookup,.anchors,.fineprint,footer,.minor,.jump,.loc a{display:none!important}.refs li{break-inside:avoid}#french{font-size:13pt}#entry{margin:0}}
+
+/* Course annotations and Chinese sources */
+.zh-status{display:inline-block;vertical-align:middle;margin:0 0 3px 14px;color:var(--muted);font:14px/1.8 var(--ui);letter-spacing:0}
+a.zh-status,.zh-item h4 span{color:var(--verm)}
+a.zh-status:hover,.zh-item a:hover{text-decoration:underline;text-underline-offset:4px}
+.zh-item{padding:19px 0 18px;border-bottom:1px dotted #bdbab2}
+.zh-item:last-child{border:0;padding-bottom:0}
+.zh-item h4{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:0 0 9px;font:600 20px/1.6 var(--zh)}
+.zh-item h4 span,#zh h3 small{font:500 14px/1.6 var(--ui)}
+.zh-item p,.zh-intro p{font:17px/1.9 var(--ui);color:var(--ink)}
+.zh-item p.zh-bib{margin:9px 0 0;font:15px/1.8 var(--ui);color:#4d5a68}
+.zh-item .loc{margin-top:6px;gap:6px 16px}
+.zh-item .loc a{margin-left:0}
+.zh-item .loc span{margin-right:auto}
+.zh-item a.word{font-weight:600}
+.zh-intro .see{font:15px/1.6 var(--ui);margin:9px 0 0;color:var(--muted)}
+.zh-intro .word{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#entry h2.zh-cite,.option .bibtext.zh-cite{font-family:var(--zh);line-height:1.65}
+@media(max-width:600px){
+ .zh-status{display:table;margin:4px 0}
+ .zh-item h4{font-size:18px}.zh-item p,.zh-intro p{font-size:16px}
+ .zh-item .loc{column-gap:12px}.zh-intro .word i{font-size:17px}
+ .anchors{gap:7px 14px}
+}
