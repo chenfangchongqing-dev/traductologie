@@ -168,7 +168,7 @@ function termPage(id){
  <div class="zhline">${esc(z)}</div>
  <div class="meta"><span>Delisle, 2021</span><span>原书 ${pp(p,q)}</span><span>PDF 第 ${p+8}${p!==q?'–'+(q+8):''} 页</span></div>
  <nav class="anchors" aria-label="词条栏目"><a href="#original">法文原文</a><a href="#refs">文献索引</a>${main||rel.length?'<a href="#related">关联词条</a>':''}${card?'<a href="#study">课程导读</a>':''}</nav>
- <section id="original" class="block"><h3>法文原文 <em>Texte original</em></h3><div lang="fr" id="french" aria-live="polite"></div></section>
+ <section id="original" class="block" aria-label="法语正文"><div lang="fr" id="french" aria-live="polite"></div></section>
  ${pageCites(id)}
  ${main||rel.length?`<section class="block" id="related"><h3>关联词条 <em>Renvois</em></h3>
   ${main?`<div class="mainterm">${esc(kind)}　${makeLink(main)}</div>`:''}
